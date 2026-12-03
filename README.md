@@ -57,6 +57,7 @@ The goal is not unrestricted autonomy. The goal is to make AI-assisted backend e
 - [Scenarios](#scenarios)
 - [Workflows](#workflows)
 - [Design principles](#design-principles)
+- [What the agent definitions do not enforce](#what-the-agent-definitions-do-not-enforce)
 - [Why not just ask Claude directly?](#why-not-just-ask-claude-directly)
 - [What it expects](#what-it-expects)
 - [Roadmap](#roadmap)
@@ -294,6 +295,23 @@ Full OWASP scan → architecture review → N+1 and index analysis. Three agents
 - **Reviewable delivery** — the target artifact is a branch/PR that a human engineer can inspect
 
 > Agent output still requires human review. Results depend on the model, repository, tooling, permissions, and project-specific test coverage.
+
+---
+
+## What the agent definitions do not enforce
+
+The repository provides instructions and role boundaries for Claude Code and Cursor. Those instructions are not a sandbox or an authorization system, and the project does not implement a LangGraph runtime, durable checkpoints, or a server-side permission proxy.
+
+Before adapting this pattern to a business workflow:
+
+| Boundary | Required evidence |
+| --- | --- |
+| Scope | Host-level tool allowlist and a test that an out-of-scope operation is denied |
+| Writes | Explicit human approval for consequential changes, enforced outside the agent prompt |
+| Recovery | A way to identify completed side effects before replaying work |
+| Verification | Independent tests and review before merging a generated change |
+
+For the wider architecture design, see [AI agent guardrails](https://uzairkhatri.com/insights/ai-agent-guardrails/) and [the five gates from AI concept to reliable product](https://uzairkhatri.com/library/ai-idea-to-reliable-product/). These describe additional controls to implement where appropriate, not capabilities already supplied by this repository.
 
 ---
 
