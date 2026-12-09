@@ -311,7 +311,7 @@ Before adapting this pattern to a business workflow:
 | Recovery | A way to identify completed side effects before replaying work |
 | Verification | Independent tests and review before merging a generated change |
 
-For the wider architecture design, see [AI agent guardrails](https://uzairkhatri.com/insights/ai-agent-guardrails/) and [the five gates from AI concept to reliable product](https://uzairkhatri.com/library/ai-idea-to-reliable-product/). These describe additional controls to implement where appropriate, not capabilities already supplied by this repository.
+For the wider architecture design, see [AI agent guardrails](https://uzairkhatri.com/insights/ai-agent-guardrails/), [the five gates from AI concept to reliable product](https://uzairkhatri.com/library/ai-idea-to-reliable-product/), and the [production AI agent systems](https://uzairkhatri.com/services/ai-agents/) overview. These describe additional controls to implement where appropriate, not capabilities already supplied by this repository.
 
 ---
 
